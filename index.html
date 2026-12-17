@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#240d09">
+<title>Panificadora Pacheco</title>
+<meta name="description" content="Panificadora Pacheco em Rio Verde - GO. Veja o cardápio, os horários, as redes sociais e como chegar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--forno:#240d09;--bordo:#7b1e16;--crosta:#e5a24b;--farinha:#fff4e0;--massa:#f1d9b0;--tx:#f6e7d0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 16px/1.55 'DM Sans',system-ui,sans-serif;color:var(--tx);background:radial-gradient(120% 60% at 50% 0,#5a1810,var(--forno) 62%) fixed var(--forno);overflow-x:hidden;min-height:100vh}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--crosta);outline-offset:3px;border-radius:8px}
+.spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(380px circle at var(--mx,50vw) var(--my,28vh),rgba(255,176,80,.22),transparent 65%)}
+.fl{position:fixed;bottom:-12px;border-radius:50%;background:rgba(255,236,200,.5);pointer-events:none;z-index:0;animation:up linear infinite}
+@keyframes up{to{transform:translate(var(--dx),-110vh);opacity:0}}
+/* nav + dropdown */
+nav{position:sticky;top:0;z-index:50;padding:10px 16px;transition:background .3s,box-shadow .3s}
+nav.s{background:rgba(36,13,9,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.1)}
+.nb{max-width:1000px;margin:auto;display:flex;align-items:center;gap:4px}
+.br{display:flex;align-items:center;gap:10px;font:800 20px Fraunces,Georgia,serif;margin-right:auto}
+.br img{width:38px;height:38px;border-radius:50%;border:2px solid var(--crosta);object-fit:cover}
+.nl,.dd>button{padding:8px 12px;border-radius:99px;font:500 15px 'DM Sans',sans-serif;color:inherit;background:none;border:0;cursor:pointer;transition:background .2s}
+.nl:hover,.dd>button:hover{background:rgba(255,255,255,.12)}
+.dd{position:relative}.ch{display:inline-block;transition:rotate .25s}.dd.o .ch{rotate:180deg}
+.dm{position:absolute;right:0;top:calc(100% + 8px);min-width:240px;background:var(--farinha);color:#321711;border-radius:18px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0;visibility:hidden;translate:0 -8px;transition:.22s}
+.dd.o .dm{opacity:1;visibility:visible;translate:0}
+.dm a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;font-weight:500;transition:background .15s,padding .15s}
+.dm a:hover{background:var(--massa);padding-left:16px}
+.dm img{width:26px;height:26px;border-radius:8px;object-fit:cover}
+.mo{display:none}
+@media(max-width:699px){.nl{display:none}.mo{display:flex}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:99px;font-weight:700;transition:translate .2s ease-out,box-shadow .2s,background .2s,transform .15s}
+.btn:active{transform:scale(.95)}
+.p{background:linear-gradient(135deg,#f3b95f,#d9822b);color:#2a0f0a;box-shadow:0 8px 24px rgba(229,162,75,.35)}
+.p:hover{box-shadow:0 12px 34px rgba(229,162,75,.6)}
+.g{border:2px solid rgba(255,244,224,.35)}.g:hover{background:rgba(255,244,224,.12);border-color:var(--crosta)}
+.sm{padding:9px 16px;font-size:15px}
+/* hero */
+main{position:relative;z-index:1}
+.w{max-width:1000px;margin:auto;padding:0 18px}
+.hero{text-align:center;padding:26px 0 10px}
+.stage{position:relative;width:min(340px,100%);height:250px;margin:0 auto 8px}
+.logo{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;object-fit:cover;border:5px solid var(--farinha);box-shadow:0 0 0 8px rgba(229,162,75,.25),0 14px 40px rgba(0,0,0,.5);animation:br 4s ease-in-out infinite}
+.ring{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;animation:spin 30s linear infinite}
+.fg{position:absolute;width:78px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));animation:fl 5s ease-in-out infinite}
+.f1{left:0;top:4px}.f2{right:0;top:0;animation-delay:-1.5s}.f3{left:6px;bottom:0;animation-delay:-3s}.f4{right:4px;bottom:6px;animation-delay:-2s}
+@keyframes fl{50%{transform:translateY(-12px) rotate(5deg)}}
+@keyframes br{50%{transform:scale(1.05)}}
+@keyframes spin{to{rotate:360deg}}
+.hero h1{font-size:clamp(34px,8vw,62px);font-weight:800}
+.sub{margin:10px auto 18px;max-width:34ch;font-size:18px;color:#e9d2b0}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;font-weight:700;font-size:14px;background:rgba(255,244,224,.12)}
+.dot{width:10px;height:10px;border-radius:50%;background:#aaa}
+.on .dot{background:#4ade80;animation:pu 1.6s infinite}.off .dot{background:#f87171}
+@keyframes pu{from{box-shadow:0 0 0 0 rgba(74,222,128,.7)}to{box-shadow:0 0 0 10px transparent}}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* sections */
+.sec{padding:56px 0 6px}
+.sec h2{font-size:clamp(28px,5vw,40px);font-weight:800;margin-bottom:8px}
+.lead{max-width:56ch;color:#e6cfae;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card,.lk{position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:box-shadow .25s}
+.card:hover,.lk:hover{box-shadow:0 24px 54px rgba(0,0,0,.55)}
+.card::after,.lk::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.6),transparent 60%)}
+.card:hover::after,.lk:hover::after{opacity:.5}
+.tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card{background:var(--farinha);color:#321711;border-radius:24px;padding:20px}
+.art{background:radial-gradient(circle at 50% 72%,#f9e0b0,#e8b56e);border-radius:18px;padding:12px 18px 6px;margin-bottom:14px}
+.fig{width:100%;display:block;overflow:visible}
+.card h3{font-size:23px;color:var(--bordo);margin-bottom:4px}
+.card p{font-size:15px;color:#5b4036}
+.tip{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(123,30,22,.35);font-size:14px}
+.tip b{color:var(--bordo)}
+.lk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;color:#fff;font-weight:700}
+.lk small{display:block;font-weight:400;font-size:12.5px;opacity:.9}
+.ic{width:46px;height:46px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.2);flex:none}
+.ic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.lk:hover .ic img{transform:rotate(-8deg) scale(1.12)}
+.ar{margin-left:auto;font-size:26px;line-height:1;transition:translate .2s}.lk:hover .ar{translate:6px 0}
+.fb{background:#1877f2}.tt{background:#151515;border:1px solid #3a3a3a}.ig{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)}.mp{background:#3b7ddd}
+.note{margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:#e6cfae}
+/* animações SVG */
+.st path{fill:none;stroke:rgba(110,60,30,.55);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:14 40;animation:sm 2.4s linear infinite}
+.fg .st path,.dk path{stroke:rgba(255,244,224,.8)}
+.st path:nth-child(2){animation-delay:-.8s}.st path:nth-child(3){animation-delay:-1.6s}
+@keyframes sm{to{stroke-dashoffset:-54}}
+.bob{animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-4px) scale(1.03)}}
+.cher{animation:bn 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bn{50%{transform:translateY(-7px)}}
+/* passos */
+.stp{padding:22px;border-radius:22px;background:rgba(255,244,224,.07);border:1px solid rgba(255,244,224,.15);transition:background .25s,border-color .25s}
+.stp:hover{background:rgba(255,244,224,.13);border-color:var(--crosta)}
+.stp h3{font-size:21px;margin-bottom:6px}.stp p{font-size:15px;color:#e6cfae}
+.em{font-size:40px;display:inline-block;margin-bottom:8px}
+.e1{animation:sw 3s ease-in-out infinite;transform-origin:50% 100%}.e2{animation:fk .8s ease-in-out infinite alternate}.e3{animation:bob 2.4s ease-in-out infinite}
+@keyframes sw{0%,100%{rotate:-9deg}50%{rotate:9deg}}
+@keyframes fk{to{transform:scale(1.18) rotate(-6deg)}}
+/* horários */
+.hc{background:var(--farinha);color:#321711;border-radius:24px;padding:24px}
+.hc h3{font-size:23px;color:var(--bordo);margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px}
+.row.now{background:var(--massa);font-weight:700}
+.hc p{margin-bottom:16px;color:#5b4036}
+footer{padding:50px 18px 90px;text-align:center;color:#c9ac86;font-size:14px}footer strong{color:var(--crosta)}
+#top{position:fixed;right:16px;bottom:16px;z-index:60;width:50px;height:50px;border-radius:50%;border:0;background:var(--crosta);color:#2a0f0a;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;visibility:hidden;translate:0 14px;transition:.3s}
+#top.v{opacity:1;visibility:visible;translate:0}#top:hover{background:#f6c374;scale:1.08}
+/* reveal */
+.js .rv{opacity:0;translate:0 28px;transition:opacity .7s var(--d,0s),translate .7s var(--d,0s)}
+.js .rv.in{opacity:1;translate:0}
+.js .rv.tilt{transition:opacity .7s var(--d,0s),translate .7s var(--d,0s),transform .2s ease-out,box-shadow .25s}
+/* cursor */
+.cd,.cr{position:fixed;left:0;top:0;pointer-events:none;z-index:999;border-radius:50%;opacity:0}
+.cd{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--crosta);box-shadow:0 0 0 2px rgba(36,13,9,.7)}
+.cr{width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--crosta);box-shadow:0 0 0 1px rgba(36,13,9,.5),inset 0 0 0 1px rgba(36,13,9,.5);transition:width .2s,height .2s,margin .2s,background .2s}
+.cc .cd,.cc .cr{opacity:1}
+.cr.h{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(229,162,75,.2)}
+@media(hover:hover) and (pointer:fine){.cc,.cc *{cursor:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;translate:none}.st path{stroke-dasharray:none;opacity:.5}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="pao"><ellipse cx="60" cy="74" rx="46" ry="17" fill="#b8661f"/><ellipse cx="60" cy="68" rx="45" ry="18" fill="#e5a24b"/><path d="M30 58l10 14M48 54l10 14M66 54l10 14M84 56l10 14" stroke="#fbe3b5" stroke-width="5.5" stroke-linecap="round"/></g>
+<g id="cro"><ellipse cx="22" cy="72" rx="12" ry="7" transform="rotate(-35 22 72)" fill="#b8661f"/><ellipse cx="98" cy="72" rx="12" ry="7" transform="rotate(35 98 72)" fill="#b8661f"/><ellipse cx="36" cy="62" rx="17" ry="12" transform="rotate(-22 36 62)" fill="#d98b34"/><ellipse cx="84" cy="62" rx="17" ry="12" transform="rotate(22 84 62)" fill="#d98b34"/><ellipse cx="60" cy="54" rx="21" ry="16" fill="#eaa650"/><path d="M44 47q5 8 3 18M60 40q3 10 0 24M76 47q-5 8-3 18" stroke="#a85a1a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/></g>
+<g id="caf"><ellipse cx="58" cy="94" rx="40" ry="5" fill="#d9c19a"/><path d="M86 58h5a10 10 0 0 1 0 20h-6" fill="none" stroke="#fff4e0" stroke-width="5"/><path d="M30 54h56v14c0 14-12 24-28 24S30 82 30 68z" fill="#fff4e0" stroke="#c9a36a" stroke-width="1.5"/><ellipse cx="58" cy="54" rx="28" ry="5" fill="#4a2318"/></g>
+<g id="bol"><rect x="24" y="52" width="72" height="38" rx="7" fill="#8a3b1f"/><rect x="24" y="74" width="72" height="6" fill="#f1d9b0"/><path d="M22 58v-4a12 12 0 0 1 12-12h52a12 12 0 0 1 12 12v4z" fill="#fff4e0"/><g fill="#fff4e0"><circle cx="36" cy="62" r="5"/><circle cx="60" cy="65" r="6"/><circle cx="84" cy="62" r="5"/></g></g>
+</defs></svg>
+<div class="spot"></div><div class="cd"></div><div class="cr"></div>
+
+<nav>
+<div class="nb">
+  <a class="br" href="#topo"><img src="https://i.postimg.cc/4NSH266z/IMG-20260823-WA0039.jpg" alt="">Pacheco</a>
+  <a class="nl" href="#sugestoes">Sugestões</a><a class="nl" href="#forno">Do forno à mesa</a><a class="nl" href="#horarios">Horários</a>
+  <div class="dd">
+    <button type="button" aria-expanded="false" aria-haspopup="true">Menu <span class="ch">▾</span></button>
+    <div class="dm">
+      <a class="mo" href="#sugestoes">🥐 Sugestões</a><a class="mo" href="#forno">🔥 Do forno à mesa</a><a class="mo" href="#horarios">🕔 Horários</a>
+      <a href="https://www.instagram.com/panificadora.pachecorv?igsi=MThvZWVlanZlcDU3aQ==" target="_blank" rel="noopener"><img src="https://i.postimg.cc/3xw5NGzw/ae599d8043cac580437e26da1f8c8aeb.jpg" alt="">Instagram</a>
+      <a href="https://www.facebook.com/share/1Dh9e881oY/" target="_blank" rel="noopener"><img src="https://i.postimg.cc/kgPq5Dq7/e7c15488d7a9ef341d79bbe19c5bac30.jpg" alt="">Facebook</a>
+      <a href="https://www.tiktok.com/@panificadora.pacheco?_r=1&_t=ZS-997mKiC3DB1" target="_blank" rel="noopener"><img src="https://i.postimg.cc/sD71mk2h/5d63c857404bab94c94a3f5b719628f2.jpg" alt="">TikTok</a>
+      <a href="https://maps.app.goo.gl/wPPN4KVPjiem6oYr6" target="_blank" rel="noopener"><img src="https://i.postimg.cc/4xX45nM5/3b9785234a0c54c34b39dcea0c0e624c.jpg" alt="">Como chegar</a>
+    </div>
+  </div>
+  <a class="btn p sm mag" href="https://pacheco-cardapio.vercel.app/" target="_blank" rel="noopener">Cardápio</a>
+</div>
+</nav>
+
+<main id="topo">
+<section class="w hero">
+  <div class="stage">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#e5a24b" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/></svg>
+    <img class="logo" src="https://i.postimg.cc/4NSH266z/IMG-20260823-WA0039.jpg" alt="Logo Panificadora Pacheco">
+    <div class="fg f1"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#pao"/></svg></div>
+    <div class="fg f2"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#cro"/></svg></div>
+    <div class="fg f3"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#caf"/></svg></div>
+    <div class="fg f4"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#bol"/></svg></div>
+  </div>
+  <h1>Panificadora Pacheco</h1>
+  <p class="sub">Sabor, qualidade e carinho todos os dias.</p>
+  <div class="pills">
+    <span class="pill">📍 Rio Verde - GO</span>
+    <span class="pill" id="status"><i class="dot"></i><span id="stx">Confira nossos horários</span></span>
+  </div>
+  <div class="acts">
+    <a class="btn p mag" href="https://pacheco-cardapio.vercel.app/" target="_blank" rel="noopener">Ver cardápio</a>
+    <a class="btn g mag" href="https://maps.app.goo.gl/wPPN4KVPjiem6oYr6" target="_blank" rel="noopener">Como chegar</a>
+  </div>
+</section>
+
+<section class="w sec" id="links">
+  <h2 class="rv">Fale com a gente</h2>
+  <p class="lead rv">Acompanhe as novidades da padaria e veja o que saiu do forno.</p>
+  <div class="grid">
+    <a class="lk fb tilt rv" href="https://www.facebook.com/share/1Dh9e881oY/" target="_blank" rel="noopener"><span class="ic"><img src="https://i.postimg.cc/kgPq5Dq7/e7c15488d7a9ef341d79bbe19c5bac30.jpg" alt="Facebook"></span><span>Facebook<small>Siga a Panificadora Pacheco</small></span><span class="ar">›</span></a>
+    <a class="lk tt tilt rv" href="https://www.tiktok.com/@panificadora.pacheco?_r=1&_t=ZS-997mKiC3DB1" target="_blank" rel="noopener"><span class="ic"><img src="https://i.postimg.cc/sD71mk2h/5d63c857404bab94c94a3f5b719628f2.jpg" alt="TikTok"></span><span>TikTok<small>Acompanhe nossos vídeos</small></span><span class="ar">›</span></a>
+    <a class="lk ig tilt rv" href="https://www.instagram.com/panificadora.pachecorv?igsi=MThvZWVlanZlcDU3aQ==" target="_blank" rel="noopener"><span class="ic"><img src="https://i.postimg.cc/3xw5NGzw/ae599d8043cac580437e26da1f8c8aeb.jpg" alt="Instagram"></span><span>Instagram<small>Veja nossas novidades</small></span><span class="ar">›</span></a>
+    <a class="lk mp tilt rv" href="https://maps.app.goo.gl/wPPN4KVPjiem6oYr6" target="_blank" rel="noopener"><span class="ic"><img src="https://i.postimg.cc/4xX45nM5/3b9785234a0c54c34b39dcea0c0e624c.jpg" alt="Google Maps"></span><span>Como chegar<small>Abra a localização da padaria</small></span><span class="ar">›</span></a>
+  </div>
+</section>
+
+<section class="w sec" id="sugestoes">
+  <h2 class="rv">Sugestões para o seu lanche</h2>
+  <p class="lead rv">Não sabe o que pedir? Estas combinações funcionam em qualquer hora do dia.</p>
+  <div class="grid">
+    <article class="card tilt rv"><div class="art"><svg class="fig" viewBox="0 0 120 100" role="img" aria-label="Pão francês saindo do forno"><g class="st"><path d="M44 48c-7-8 7-12 0-24"/><path d="M60 46c-7-8 7-12 0-26"/><path d="M76 48c-7-8 7-12 0-24"/></g><g class="bob"><use href="#pao"/></g></svg></div>
+      <h3>Pão francês</h3><p>O clássico do café da manhã: crosta crocante por fora e miolo macio por dentro.</p><div class="tip"><b>Combine com:</b> manteiga na chapa e café coado.</div></article>
+    <article class="card tilt rv"><div class="art"><svg class="fig" viewBox="0 0 120 100" role="img" aria-label="Croissant"><g class="st"><path d="M44 40c-7-8 7-12 0-22"/><path d="M60 34c-7-8 7-12 0-22"/><path d="M76 40c-7-8 7-12 0-22"/></g><g class="bob"><use href="#cro"/></g></svg></div>
+      <h3>Croissant</h3><p>Massa folhada em camadas finas que estalam na primeira mordida.</p><div class="tip"><b>Combine com:</b> café com leite.</div></article>
+    <article class="card tilt rv"><div class="art"><svg class="fig" viewBox="0 0 120 100" role="img" aria-label="Xícara de café"><g class="st"><path d="M44 46c-7-8 7-12 0-24"/><path d="M58 44c-7-8 7-12 0-26"/><path d="M72 46c-7-8 7-12 0-24"/></g><g class="bob"><use href="#caf"/></g></svg></div>
+      <h3>Café</h3><p>Quente, na hora. Vai bem sozinho ou ao lado de qualquer salgado ou doce.</p><div class="tip"><b>Combine com:</b> pão na chapa.</div></article>
+    <article class="card tilt rv"><div class="art"><svg class="fig" viewBox="0 0 120 100" role="img" aria-label="Fatia de bolo com cereja"><g class="bob"><use href="#bol"/></g><circle class="cher" cx="60" cy="34" r="7" fill="#c2202b"/><circle cx="58" cy="32" r="2" fill="#fff" opacity=".7"/></svg></div>
+      <h3>Bolo</h3><p>Uma fatia macia para o lanche da tarde ou para adoçar o fim do dia.</p><div class="tip"><b>Combine com:</b> café coado.</div></article>
+  </div>
+  <div class="note rv"><span>Os produtos variam de dia para dia. Confira o que tem hoje:</span><a class="btn p sm mag" href="https://pacheco-cardapio.vercel.app/" target="_blank" rel="noopener">Abrir cardápio</a></div>
+</section>
+
+<section class="w sec" id="forno">
+  <h2 class="rv">Do forno à mesa</h2>
+  <p class="lead rv">É assim que um pão nasce, do descanso da massa até chegar quentinho na sua mesa.</p>
+  <div class="grid">
+    <div class="stp rv"><span class="em e1">🌾</span><h3>A massa descansa</h3><p>Farinha, água e fermento ganham tempo para crescer. É esse descanso que dá sabor e leveza.</p></div>
+    <div class="stp rv"><span class="em e2">🔥</span><h3>O forno faz a mágica</h3><p>O calor forma a crosta dourada e deixa o miolo macio, com aquele cheirinho inconfundível.</p></div>
+    <div class="stp rv"><span class="em e3">🥖</span><h3>Quentinho na mesa</h3><p>Pão fresco é melhor na hora. Passe na padaria e aproveite enquanto o aroma ainda toma conta.</p></div>
+  </div>
+</section>
+
+<section class="w sec" id="horarios">
+  <h2 class="rv">Quando vir</h2>
+  <p class="lead rv">Abrimos cedo para o seu café da manhã.</p>
+  <div class="grid">
+    <div class="hc tilt rv"><h3>Horário de funcionamento</h3>
+      <div class="row" data-d="sem"><span>Segunda a sábado</span><span>5h30 às 22h</span></div>
+      <div class="row" data-d="dom"><span>Domingo</span><span>5h30 às 13h</span></div></div>
+    <div class="hc tilt rv"><h3>Venha nos visitar</h3><p>Estamos em Rio Verde - GO. Abra o mapa e trace a rota até a padaria.</p><a class="btn p mag" href="https://maps.app.goo.gl/wPPN4KVPjiem6oYr6" target="_blank" rel="noopener">Como chegar</a></div>
+  </div>
+</section>
+</main>
+
+<footer>Feito com ❤️ para <strong>Panificadora Pacheco</strong></footer>
+<button id="top" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*.08+'s');io.observe(el)});
+
+/* sticky nav + back to top */
+const nav=$('nav'),top=$('#top');
+const sc=()=>{nav.classList.toggle('s',scrollY>10);top.classList.toggle('v',scrollY>500)};
+addEventListener('scroll',sc,{passive:true});sc();
+top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* dropdown */
+const dd=$('.dd'),db=$('.dd>button');
+const tg=o=>{dd.classList.toggle('o',o);db.setAttribute('aria-expanded',o)};
+db.onclick=e=>{e.stopPropagation();tg(!dd.classList.contains('o'))};
+document.addEventListener('click',e=>{if(!dd.contains(e.target))tg(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){tg(false);db.focus()}});
+$$('.dm a').forEach(a=>a.addEventListener('click',()=>tg(false)));
+
+/* cursor spotlight */
+const sp=$('.spot');
+addEventListener('pointermove',e=>{sp.style.setProperty('--mx',e.clientX+'px');sp.style.setProperty('--my',e.clientY+'px')},{passive:true});
+
+/* custom cursor + magnetic button + tilt card */
+if(fine&&!calm){
+  const cd=$('.cd'),cr=$('.cr');let x=0,y=0,rx=0,ry=0,on=false;
+  addEventListener('pointermove',e=>{
+    x=e.clientX;y=e.clientY;
+    if(!on){on=true;rx=x;ry=y;document.body.classList.add('cc')}
+    cd.style.transform=`translate(${x}px,${y}px)`;
+    cr.classList.toggle('h',!!e.target.closest('a,button,.tilt'));
+    $$('.mag').forEach(m=>{
+      const b=m.getBoundingClientRect(),dx=x-(b.left+b.width/2),dy=y-(b.top+b.height/2);
+      m.style.translate=Math.hypot(dx,dy)<b.width/2+50?`${dx*.3}px ${dy*.4}px`:'0 0';
+    });
+  },{passive:true});
+  (function f(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;cr.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
+  $$('.tilt').forEach(c=>{
+    c.addEventListener('pointermove',e=>{
+      const b=c.getBoundingClientRect(),px=(e.clientX-b.left)/b.width,py=(e.clientY-b.top)/b.height;
+      c.style.setProperty('--ry',(px-.5)*14+'deg');c.style.setProperty('--rx',(.5-py)*14+'deg');
+      c.style.setProperty('--gx',px*100+'%');c.style.setProperty('--gy',py*100+'%');
+    });
+    c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+  });
+}
+
+/* farinha flutuando */
+if(!calm)for(let i=0;i<16;i++){
+  const p=document.createElement('i'),s=2+Math.random()*4;p.className='fl';
+  p.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${Math.random()*80-40}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*15}s`;
+  document.body.append(p);
+}
+
+/* aberto agora (horário de Brasília) */
+try{
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(o=>[o.type,o.value]));
+  const dom=p.weekday==='Sun',m=+p.hour*60+ +p.minute,fecha=dom?780:1320,aberto=m>=330&&m<fecha;
+  $('#status').classList.add(aberto?'on':'off');
+  $('#stx').textContent=aberto?`Aberto agora, fecha às ${dom?'13h':'22h'}`:`Fechado agora, abre ${m>=fecha?'amanhã ':''}às 5h30`;
+  $(`[data-d="${dom?'dom':'sem'}"]`).classList.add('now');
+}catch(e){}
+})();
+</script>
+</body>
+</html>
